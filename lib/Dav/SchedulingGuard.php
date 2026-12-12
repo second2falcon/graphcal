@@ -43,7 +43,7 @@ class SchedulingGuard extends ServerPlugin {
 	public function initialize(Server $server): void {
 		$this->server = $server;
 		$server->on('calendarObjectChange', [$this, 'onChange'], 50);
-		$server->on('beforeUnbind', fn (string $path) => $this->suppressIfSynced(dirname($path)), 50);
+		$server->on('beforeUnbind', function (string $path): void { $this->suppressIfSynced(dirname($path)); }, 50);
 		$server->on('beforeMove', [$this, 'onMove'], 50);
 	}
 
